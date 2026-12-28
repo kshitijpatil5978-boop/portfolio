@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kshitij Patil — Creative Designer &amp; Visual Director</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6; --surface: #FFFFFF; --surface-2: #F2EFE9; --ink: #111113;
+      --muted: #5C5C66; --line: rgba(17, 17, 19, 0.09); --accent: #FF4D29;
+      --radius-xl: 28px; --radius-lg: 20px;
+      --shadow-sm: 0 6px 24px rgba(17, 17, 19, 0.05);
+      --shadow-lg: 0 24px 60px rgba(17, 17, 19, 0.11);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+    .container { width: min(1180px, 92vw); margin: 0 auto; }
+    header { position: sticky; top: 14px; z-index: 50; margin-top: 14px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; border-radius: 999px; background: rgba(255,255,255,0.88); backdrop-filter: blur(14px); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 12px; background: var(--ink); color: #fff; display: grid; place-items: center; font-family: 'Syne', sans-serif; font-size: 14px; }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+    .hero { padding: 56px 0 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
+    h1 { font-size: clamp(40px, 6vw, 76px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 800; margin: 16px 0; }
+    h1 .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--accent); }
+    .hero-sub { color: var(--muted); font-size: 17px; max-width: 56ch; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 14px; box-shadow: var(--shadow-lg); }
+    .hero-card img { width: 100%; height: 360px; object-fit: cover; border-radius: 20px; display: block; background: var(--surface-2); }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 56px 0 24px; }
+    .section-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+    h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.03em; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .work-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+    .work-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .work-img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; display: block; background: var(--surface-2); }
+    .work-meta { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .work-meta h3 { font-size: 15.5px; font-weight: 800; }
+    .work-meta p { font-size: 12.5px; color: var(--muted); }
+    .contact-box { margin: 64px 0 48px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    form { display: grid; gap: 12px; }
+    input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(17,17,19,0.16); background: var(--bg); font-family: inherit; }
+    textarea { min-height: 96px; }
+    .modal { position: fixed; inset: 0; z-index: 100; background: rgba(17,17,19,0.72); display: none; place-items: center; padding: 18px; }
+    .modal.open { display: grid; }
+    .modal-card { width: min(820px, 100%); background: #fff; border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+    .modal-card img { width: 100%; height: 100%; max-height: 520px; object-fit: cover; display: block; }
+    .modal-body { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .modal-close { align-self: flex-end; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-weight: 800; }
+    @media (max-width: 900px) { .hero, .contact-box, .modal-card { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <nav class="nav">
+        <a class="brand" href="#"><span class="brand-mark">KP</span><span>Kshitij Patil</span></a>
+        <div class="nav-links"><a href="#work">Work</a><a href="#contact">Contact</a></div>
+        <a class="btn btn-primary" href="#contact">Hire Me</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="section-tag">Graphic Designer · Video Editor · Social Media</div>
+        <h1>Crafting <span class="serif">bold</span> visuals &amp; edits.</h1>
+        <p class="hero-sub">I’m <strong>Kshitij Patil</strong> — Photoshop &amp; Illustrator designer, client video editor, and social media content creator.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">View Posters</a>
+          <a class="btn btn-ghost" href="https://instagram.com/shredderrr.kz" target="_blank" rel="noreferrer">@shredderrr.kz</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img id="heroImg" alt="Featured poster by Kshitij Patil" />
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-head">
+        <div><div class="section-tag">Selected Work</div><h2>My Portfolio</h2></div>
+      </div>
+      <div class="grid" id="workGrid"></div>
+    </section>
+
+    <section id="contact" class="contact-box">
+      <div>
+        <div class="section-tag">Work With Me</div>
+        <h2>Book a project</h2>
+        <p class="hero-sub" style="margin-top:10px;">Graphic design, Reels/video editing, and social media management.</p>
+      </div>
+      <form id="inquiryForm">
+        <input type="text" placeholder="Your name or brand" required />
+        <input type="email" placeholder="Your email" required />
+        <select>
+          <option>Graphic Design &amp; Posters</option>
+          <option>Video Editing</option>
+          <option>Social Media Management</option>
+        </select>
+        <textarea placeholder="Project details..."></textarea>
+        <button class="btn btn-primary" type="submit">Send Inquiry</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal" id="projectModal">
+    <div class="modal-card">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-body">
+        <div>
+          <button class="modal-close" id="closeModal">✕</button>
+          <div class="section-tag" id="modalCat">Poster</div>
+          <h3 id="modalTitle" style="font-size:24px;font-weight:800;margin-top:6px;"></h3>
+          <p id="modalDesc" style="color:var(--muted);margin-top:8px;">Original design &amp; compositing by Kshitij Patil.</p>
+        </div>
+        <a class="btn btn-primary" href="#contact" id="modalHire">Hire For Similar Work</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const owner = 'kshitijpatil5978-boop';
+    const repo = 'portfolio';
+    const grid = document.getElementById('workGrid');
+    const heroImg = document.getElementById('heroImg');
+
+    fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`)
+      .then((r) => r.json())
+      .then((files) => {
+        const imgs = (Array.isArray(files) ? files : []).filter((f) =>
+          f.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(f.name)
+        );
+        if (!imgs.length) {
+          grid.innerHTML = '<p style="color:var(--muted)">No image files found in repo root.</p>';
+          return;
+        }
+        heroImg.src = imgs[0].name;
+        imgs.forEach((f, idx) => {
+          const title = `Poster #${idx + 1}`;
+          const card = document.createElement('article');
+          card.className = 'work-card';
+          card.innerHTML = `
+            <img class="work-img" src="${f.name}" alt="${title}" loading="lazy" />
+            <div class="work-meta"><div><h3>${title}</h3><p>${f.name}</p></div><span>↗</span></div>
+          `;
+          card.addEventListener('click', () => {
+            document.getElementById('modalImg').src = f.name;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = `File: ${f.name}`;
+            document.getElementById('projectModal').classList.add('open');
+          });
+          grid.appendChild(card);
+        });
+      })
+      .catch(() => {
+        grid.innerHTML = '<p style="color:var(--muted)">Could not load repository images.</p>';
+      });
+
+    const modal = document.getElementById('projectModal');
+    document.getElementById('closeModal').onclick = () => modal.classList.remove('open');
+    document.getElementById('modalHire').onclick = () => modal.classList.remove('open');
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+    document.getElementById('inquiryForm').onsubmit = (e) => { e.preventDefault(); e.target.reset(); alert('Inquiry noted!'); };
+  </script>
+</body>
+</html>
