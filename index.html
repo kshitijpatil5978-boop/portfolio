@@ -3,127 +3,293 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kshitij Patil — Creative Designer &amp; Visual Director</title>
+  <title>KSHITIJ PATIL — Visual Director &amp; 3D Poster Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF9F6; --surface: #FFFFFF; --surface-2: #F2EFE9; --ink: #111113;
-      --muted: #5C5C66; --line: rgba(17, 17, 19, 0.09); --accent: #FF4D29;
-      --radius-xl: 28px; --radius-lg: 20px;
-      --shadow-sm: 0 6px 24px rgba(17, 17, 19, 0.05);
-      --shadow-lg: 0 24px 60px rgba(17, 17, 19, 0.11);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #1a1a20;
+      --ink: #f5f5f7;
+      --muted: #9b9ba6;
+      --line: rgba(255, 255, 255, 0.12);
+      --volt: #e6ff00;
+      --signal: #ff3b1d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
-    .container { width: min(1180px, 92vw); margin: 0 auto; }
-    header { position: sticky; top: 14px; z-index: 50; margin-top: 14px; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; border-radius: 999px; background: rgba(255,255,255,0.88); backdrop-filter: blur(14px); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; }
-    .brand-mark { width: 36px; height: 36px; border-radius: 12px; background: var(--ink); color: #fff; display: grid; place-items: center; font-family: 'Syne', sans-serif; font-size: 14px; }
-    .nav-links { display: flex; gap: 22px; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
-    .btn-primary { background: var(--ink); color: #fff; }
-    .btn-primary:hover { background: var(--accent); }
-    .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
-    .hero { padding: 56px 0 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
-    h1 { font-size: clamp(40px, 6vw, 76px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 800; margin: 16px 0; }
-    h1 .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--accent); }
-    .hero-sub { color: var(--muted); font-size: 17px; max-width: 56ch; margin-bottom: 24px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 14px; box-shadow: var(--shadow-lg); }
-    .hero-card img { width: 100%; height: 360px; object-fit: cover; border-radius: 20px; display: block; background: var(--surface-2); }
-    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 56px 0 24px; }
-    .section-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
-    h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.03em; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .work-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
-    .work-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-    .work-img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; display: block; background: var(--surface-2); }
-    .work-meta { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .work-meta h3 { font-size: 15.5px; font-weight: 800; }
-    .work-meta p { font-size: 12.5px; color: var(--muted); }
-    .contact-box { margin: 64px 0 48px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(255, 59, 29, 0.18), transparent 36%),
+        radial-gradient(circle at 12% 30%, rgba(230, 255, 0, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+    .wrap { width: min(1220px, 92vw); margin: 0 auto; }
+
+    /* Top Nav */
+    header { position: sticky; top: 14px; z-index: 60; margin-top: 14px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 12px 18px; border-radius: 999px;
+      background: rgba(14, 14, 18, 0.78); backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .swoosh-mark {
+      font-family: 'Anton', sans-serif; letter-spacing: 0.04em; font-size: 16px;
+      background: var(--volt); color: #09090b; padding: 5px 10px; border-radius: 8px;
+      transform: skewX(-12deg);
+    }
+    .brand span:last-child { font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 999px; font-weight: 800; font-size: 12px;
+      letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer; transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+    .btn-volt { background: var(--volt); color: #09090b; }
+    .btn-volt:hover { background: #fff; transform: translateY(-2px); }
+    .btn-dark { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+    .btn-dark:hover { border-color: var(--volt); color: var(--volt); }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 36px; display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px; align-items: center; perspective: 1400px;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--volt); border: 1px solid rgba(230, 255, 0, 0.35);
+      padding: 6px 12px; border-radius: 999px; background: rgba(230, 255, 0, 0.06);
+    }
+    h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(54px, 9.2vw, 118px);
+      line-height: 0.9; letter-spacing: 0.01em; text-transform: uppercase;
+      margin: 18px 0 16px;
+    }
+    h1 .stroke {
+      color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.72);
+    }
+    h1 .accent { color: var(--volt); }
+    .lead { color: var(--muted); font-size: 16px; max-width: 52ch; line-height: 1.65; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* 3D Stage Hero Card */
+    .stage-wrap { perspective: 1200px; }
+    .stage-card {
+      position: relative; border-radius: 26px; padding: 14px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+    }
+    .stage-card::after {
+      content: "3D DEPTH";
+      position: absolute; top: 26px; left: 26px; z-index: 3;
+      font-family: 'Anton', sans-serif; font-size: 12px; letter-spacing: 0.14em;
+      background: var(--signal); color: #fff; padding: 4px 10px; border-radius: 6px;
+      transform: translateZ(40px);
+    }
+    .stage-card img {
+      width: 100%; height: 430px; object-fit: cover; border-radius: 18px; display: block;
+      background: var(--surface-2); transform: translateZ(20px);
+    }
+
+    /* Ticker */
+    .ticker {
+      margin: 28px 0 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      overflow: hidden; white-space: nowrap; padding: 12px 0;
+    }
+    .ticker-track {
+      display: inline-flex; gap: 36px; animation: marquee 18s linear infinite;
+      font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .ticker-track span b { color: var(--volt); font-weight: 400; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Grid */
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+      gap: 14px; margin: 56px 0 24px;
+    }
+    .sec-head p { color: var(--volt); font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+    .sec-head h2 { font-family: 'Anton', sans-serif; font-size: clamp(34px, 5vw, 58px); letter-spacing: 0.02em; text-transform: uppercase; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .card-3d-wrap { perspective: 1000px; }
+    .card {
+      position: relative; border-radius: 22px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    .card:hover { border-color: rgba(230, 255, 0, 0.55); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
+    .card img { width: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; display: block; background: var(--surface-2); }
+    .card-overlay {
+      position: absolute; inset: auto 0 0 0; padding: 18px;
+      background: linear-gradient(to top, rgba(9,9,11,0.94), rgba(9,9,11,0.55) 60%, transparent);
+      transform: translateZ(26px);
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+    }
+    .card-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--volt); }
+    .card h3 { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.05; margin-top: 3px; }
+    .arrow-pill {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center; background: var(--volt); color: #09090b; font-weight: 900;
+    }
+
+    /* Contact */
+    .contact {
+      margin: 68px 0 56px; border-radius: 28px; padding: 34px;
+      background: linear-gradient(135deg, #15151b, #0d0d11);
+      border: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+    }
     form { display: grid; gap: 12px; }
-    input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(17,17,19,0.16); background: var(--bg); font-family: inherit; }
-    textarea { min-height: 96px; }
-    .modal { position: fixed; inset: 0; z-index: 100; background: rgba(17,17,19,0.72); display: none; place-items: center; padding: 18px; }
+    input, select, textarea {
+      width: 100%; padding: 13px 15px; border-radius: 12px;
+      border: 1px solid var(--line); background: #09090b; color: var(--ink);
+      font-family: inherit; font-size: 14px;
+    }
+    textarea { min-height: 92px; }
+
+    /* Modal */
+    .modal {
+      position: fixed; inset: 0; z-index: 120; display: none; place-items: center;
+      background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(8px); padding: 18px;
+    }
     .modal.open { display: grid; }
-    .modal-card { width: min(820px, 100%); background: #fff; border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
-    .modal-card img { width: 100%; height: 100%; max-height: 520px; object-fit: cover; display: block; }
-    .modal-body { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .modal-close { align-self: flex-end; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-weight: 800; }
-    @media (max-width: 900px) { .hero, .contact-box, .modal-card { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
-    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    .modal-box {
+      width: min(860px, 100%); border-radius: 24px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line);
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+    }
+    .modal-box img { width: 100%; height: 100%; max-height: 540px; object-fit: cover; display: block; }
+    .modal-info { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .close-btn {
+      align-self: flex-end; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+      cursor: pointer; font-weight: 800;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .contact, .modal-box { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav-actions .btn-dark { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
       <nav class="nav">
-        <a class="brand" href="#"><span class="brand-mark">KP</span><span>Kshitij Patil</span></a>
-        <div class="nav-links"><a href="#work">Work</a><a href="#contact">Contact</a></div>
-        <a class="btn btn-primary" href="#contact">Hire Me</a>
+        <a class="brand" href="#">
+          <span class="swoosh-mark">KP // 3D</span>
+          <span>Kshitij Patil</span>
+        </a>
+        <div class="nav-actions">
+          <a class="btn btn-dark" href="#work">Drop</a>
+          <a class="btn btn-volt" href="#contact">Book Now</a>
+        </div>
       </nav>
     </header>
 
     <section class="hero">
       <div>
-        <div class="section-tag">Graphic Designer · Video Editor · Social Media</div>
-        <h1>Crafting <span class="serif">bold</span> visuals &amp; edits.</h1>
-        <p class="hero-sub">I’m <strong>Kshitij Patil</strong> — Photoshop &amp; Illustrator designer, client video editor, and social media content creator.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">View Posters</a>
-          <a class="btn btn-ghost" href="https://instagram.com/shredderrr.kz" target="_blank" rel="noreferrer">@shredderrr.kz</a>
+        <div class="kicker">Visual Director · Motion · Key Art</div>
+        <h1>
+          NO BRAKES.<br />
+          <span class="stroke">PURE</span> <span class="accent">3D</span><br />
+          IMPACT.
+        </h1>
+        <p class="lead">
+          High-contrast festival posters, game key-art edits, and client Reels by <strong>Kshitij Patil</strong>. Built for speed, depth, and scroll-stop authority.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-volt" href="#work">Explore Drops</a>
+          <a class="btn btn-dark" href="https://instagram.com/shredderrr.kz" target="_blank" rel="noreferrer">@shredderrr.kz</a>
         </div>
       </div>
-      <div class="hero-card">
-        <img id="heroImg" alt="Featured poster by Kshitij Patil" />
+
+      <div class="stage-wrap">
+        <div class="stage-card" id="heroTilt">
+          <img id="heroImg" alt="Featured 3D visual by Kshitij Patil" />
+        </div>
       </div>
     </section>
 
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span><b>★</b> @SHREDDERRR.KZ</span>
+        <span><b>★</b> PHOTOSHOP &amp; 3D COMPOSITING</span>
+        <span><b>★</b> FESTIVAL &amp; EVENT KEY ART</span>
+        <span><b>★</b> CLIENT VIDEO EDITS</span>
+        <span><b>★</b> @SHREDDERRR.KZ</span>
+        <span><b>★</b> PHOTOSHOP &amp; 3D COMPOSITING</span>
+        <span><b>★</b> FESTIVAL &amp; EVENT KEY ART</span>
+        <span><b>★</b> CLIENT VIDEO EDITS</span>
+      </div>
+    </div>
+
     <section id="work">
-      <div class="section-head">
-        <div><div class="section-tag">Selected Work</div><h2>My Portfolio</h2></div>
+      <div class="sec-head">
+        <div>
+          <p>Archive / 2026</p>
+          <h2>Selected Drops</h2>
+        </div>
+        <a class="btn btn-dark" href="https://instagram.com/shredderrr.kz" target="_blank" rel="noreferrer">IG @shredderrr.kz ↗</a>
       </div>
       <div class="grid" id="workGrid"></div>
     </section>
 
-    <section id="contact" class="contact-box">
+    <section id="contact" class="contact">
       <div>
-        <div class="section-tag">Work With Me</div>
-        <h2>Book a project</h2>
-        <p class="hero-sub" style="margin-top:10px;">Graphic design, Reels/video editing, and social media management.</p>
+        <div class="kicker">Direct Booking</div>
+        <h2 style="font-family:'Anton',sans-serif;font-size:clamp(34px,5vw,54px);text-transform:uppercase;line-height:0.98;margin-top:14px;">
+          Launch Your Next Visual
+        </h2>
+        <p class="lead" style="margin-top:12px;">
+          Posters, launch covers, motion reels, and social identity via <strong>@shredderrr.kz</strong>.
+        </p>
       </div>
       <form id="inquiryForm">
-        <input type="text" placeholder="Your name or brand" required />
-        <input type="email" placeholder="Your email" required />
+        <input type="text" placeholder="Name / Brand / Mandal" required />
+        <input type="email" placeholder="Email address" required />
         <select>
-          <option>Graphic Design &amp; Posters</option>
-          <option>Video Editing</option>
-          <option>Social Media Management</option>
+          <option>Key Art &amp; Poster Design</option>
+          <option>Reels &amp; Video Editing</option>
+          <option>Social Media Campaign</option>
         </select>
-        <textarea placeholder="Project details..."></textarea>
-        <button class="btn btn-primary" type="submit">Send Inquiry</button>
+        <textarea placeholder="Deadline, vibe, dimensions..."></textarea>
+        <button class="btn btn-volt" type="submit">Send Brief</button>
       </form>
     </section>
   </div>
 
   <div class="modal" id="projectModal">
-    <div class="modal-card">
+    <div class="modal-box">
       <img id="modalImg" src="" alt="" />
-      <div class="modal-body">
+      <div class="modal-info">
         <div>
-          <button class="modal-close" id="closeModal">✕</button>
-          <div class="section-tag" id="modalCat">Poster</div>
-          <h3 id="modalTitle" style="font-size:24px;font-weight:800;margin-top:6px;"></h3>
-          <p id="modalDesc" style="color:var(--muted);margin-top:8px;">Original design &amp; compositing by Kshitij Patil.</p>
+          <button class="close-btn" id="closeModal">✕</button>
+          <div class="card-tag" id="modalTag" style="margin-top:8px;">DROP</div>
+          <h3 id="modalTitle" style="font-family:'Anton',sans-serif;font-size:32px;text-transform:uppercase;margin-top:6px;"></h3>
+          <p id="modalFile" style="color:var(--muted);font-size:13px;margin-top:8px;"></p>
         </div>
-        <a class="btn btn-primary" href="#contact" id="modalHire">Hire For Similar Work</a>
+        <a class="btn btn-volt" href="#contact" id="modalHire">Commission Similar</a>
       </div>
     </div>
   </div>
@@ -133,6 +299,25 @@
     const repo = 'portfolio';
     const grid = document.getElementById('workGrid');
     const heroImg = document.getElementById('heroImg');
+
+    const titles = {
+      '172909.jpg': 'Delisle Road Maharaja — Aagman',
+      '172910.jpg': 'GTA VI — Key Art Edit'
+    };
+
+    function bindTilt(el, maxDeg = 10) {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `rotateX(${(-py * maxDeg).toFixed(2)}deg) rotateY(${(px * maxDeg).toFixed(2)}deg)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    bindTilt(document.getElementById('heroTilt'), 8);
 
     fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`)
       .then((r) => r.json())
@@ -144,22 +329,34 @@
           grid.innerHTML = '<p style="color:var(--muted)">No image files found in repo root.</p>';
           return;
         }
-        heroImg.src = imgs[0].name;
-        imgs.forEach((f, idx) => {
-          const title = `Poster #${idx + 1}`;
-          const card = document.createElement('article');
-          card.className = 'work-card';
-          card.innerHTML = `
-            <img class="work-img" src="${f.name}" alt="${title}" loading="lazy" />
-            <div class="work-meta"><div><h3>${title}</h3><p>${f.name}</p></div><span>↗</span></div>
+        const featured = imgs.find((f) => f.name === '172910.jpg') || imgs[0];
+        heroImg.src = featured.name;
+
+        imgs.forEach((f, i) => {
+          const title = titles[f.name] || `Drop #${String(i + 1).padStart(2, '0')}`;
+          const wrap = document.createElement('div');
+          wrap.className = 'card-3d-wrap';
+          wrap.innerHTML = `
+            <article class="card">
+              <img src="${f.name}" alt="${title}" loading="lazy" />
+              <div class="card-overlay">
+                <div>
+                  <div class="card-tag">0${i + 1} / VISUAL</div>
+                  <h3>${title}</h3>
+                </div>
+                <div class="arrow-pill">↗</div>
+              </div>
+            </article>
           `;
+          const card = wrap.querySelector('.card');
+          bindTilt(card, 11);
           card.addEventListener('click', () => {
             document.getElementById('modalImg').src = f.name;
             document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalDesc').textContent = `File: ${f.name}`;
+            document.getElementById('modalFile').textContent = `Asset: ${f.name}`;
             document.getElementById('projectModal').classList.add('open');
           });
-          grid.appendChild(card);
+          grid.appendChild(wrap);
         });
       })
       .catch(() => {
@@ -170,7 +367,7 @@
     document.getElementById('closeModal').onclick = () => modal.classList.remove('open');
     document.getElementById('modalHire').onclick = () => modal.classList.remove('open');
     modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
-    document.getElementById('inquiryForm').onsubmit = (e) => { e.preventDefault(); e.target.reset(); alert('Inquiry noted!'); };
+    document.getElementById('inquiryForm').onsubmit = (e) => { e.preventDefault(); e.target.reset(); alert('Brief noted!'); };
   </script>
 </body>
 </html>
