@@ -49,8 +49,15 @@
     .card-3d-wrap { perspective: 1000px; }
     .card { position: relative; border-radius: 22px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); transform-style: preserve-3d; transition: transform 0.22s ease-out, border-color 0.25s ease; cursor: pointer; }
     .card:hover { border-color: rgba(230,255,0,0.55); }
+    .card::before {
+      content: "";
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(230,255,0,0.14) 50%, transparent 65%);
+      transform: translateX(-120%); transition: transform 0.65s ease;
+    }
+    .card:hover::before { transform: translateX(120%); }
     .card img { width: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; display: block; background: var(--surface-2); }
-    .card-overlay { position: absolute; inset: auto 0 0 0; padding: 18px; background: linear-gradient(to top, rgba(9,9,11,0.94), rgba(9,9,11,0.55) 60%, transparent); transform: translateZ(24px); display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+    .card-overlay { position: absolute; inset: auto 0 0 0; padding: 18px; background: linear-gradient(to top, rgba(9,9,11,0.94), rgba(9,9,11,0.55) 60%, transparent); transform: translateZ(24px); display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; z-index: 3; }
     .card-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--volt); }
     .card h3 { font-family: 'Anton', sans-serif; font-size: 22px; text-transform: uppercase; line-height: 1.05; margin-top: 3px; }
     .arrow-pill { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: var(--volt); color: #09090b; font-weight: 900; }
@@ -65,7 +72,7 @@
     .modal-info { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     .close-btn { align-self: flex-end; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; font-weight: 800; }
     @media (max-width: 920px) { .hero, .contact, .modal-box { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } .nav-actions .btn-dark { display: none; } }
+    @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } .nav-actions .btn-dark:first-child { display: none; } }
   </style>
 </head>
 <body>
@@ -75,6 +82,7 @@
         <a class="brand" href="#"><span class="mark">KP</span><span>Kshitij Patil</span></a>
         <div class="nav-actions">
           <a class="btn btn-dark" href="#work">Work</a>
+          <button class="btn btn-dark" id="sfxBtn" type="button">SFX: OFF</button>
           <a class="btn btn-volt" href="#contact">Hire Me</a>
         </div>
       </nav>
@@ -137,6 +145,33 @@
     const owner = 'kshitijpatil5978-boop', repo = 'portfolio';
     const grid = document.getElementById('workGrid'), heroImg = document.getElementById('heroImg');
     const titles = { '172909.jpg': 'Delisle Road Maharaja — Aagman', '172910.jpg': 'GTA VI — Key Art Edit' };
+
+    let sfxOn = false, audioCtx = null;
+    const sfxBtn = document.getElementById('sfxBtn');
+    function playWhoosh(freq = 240, dur = 0.08) {
+      if (!sfxOn) return;
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.45, audioCtx.currentTime + dur);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
+    }
+    sfxBtn.addEventListener('click', () => {
+      sfxOn = !sfxOn;
+      sfxBtn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
+      playWhoosh(520, 0.06);
+    });
+    document.addEventListener('pointerenter', (e) => {
+      if (e.target.closest('.card, .btn')) playWhoosh(360, 0.045);
+    }, true);
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.card, .btn')) playWhoosh(210, 0.07);
+    });
+
     function bindTilt(el, maxDeg = 9) {
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
@@ -177,4 +212,3 @@
   </script>
 </body>
 </html>
-
