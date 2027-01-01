@@ -56,8 +56,15 @@
       );
       transition: opacity 0.25s ease;
     }
-    .bg-fx.sfx-pulse .bg-spotlight { opacity: 1.45; }
-    #fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .bg-fx.sfx-pulse .bg-spotlight {
+      opacity: 1.45;
+    }
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
     .bg-grain {
       position: absolute;
       inset: 0;
@@ -117,29 +124,6 @@
     .modal-box img { width: 100%; height: 100%; max-height: 540px; object-fit: cover; display: block; }
     .modal-info { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     .close-btn { align-self: flex-end; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; font-weight: 800; }
-
-    /* ===== INSTAGRAM POPUP ===== */
-    .ig-box {
-      width: min(440px, 100%);
-      border-radius: 24px;
-      padding: 24px;
-      background: linear-gradient(155deg, #16161d, #0b0b0e);
-      border: 1px solid rgba(230,255,0,0.32);
-      box-shadow: 0 28px 80px rgba(0,0,0,0.75);
-      display: grid;
-      gap: 16px;
-    }
-    .ig-top { display: flex; justify-content: space-between; align-items: center; }
-    .ig-handle {
-      font-family: 'Anton', sans-serif;
-      font-size: 32px;
-      letter-spacing: 0.03em;
-      color: var(--volt);
-      text-transform: uppercase;
-      line-height: 1;
-    }
-    .ig-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-
     @media (max-width: 920px) { .hero, .contact, .modal-box { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } .nav-actions .btn-dark:first-child { display: none; } }
   </style>
@@ -204,14 +188,12 @@
       </form>
     </section>
   </div>
-
-  <!-- Project Modal -->
   <div class="modal" id="projectModal">
     <div class="modal-box">
       <img id="modalImg" src="" alt="" />
       <div class="modal-info">
         <div>
-          <button class="close-btn" id="closeModal" type="button">✕</button>
+          <button class="close-btn" id="closeModal">✕</button>
           <div class="card-tag" style="margin-top:8px;">PROJECT</div>
           <h3 id="modalTitle" style="font-family:'Anton',sans-serif;font-size:32px;text-transform:uppercase;margin-top:6px;"></h3>
           <p id="modalFile" style="color:var(--muted);font-size:13px;margin-top:8px;"></p>
@@ -220,33 +202,12 @@
       </div>
     </div>
   </div>
-
-  <!-- Instagram Popup Modal -->
-  <div class="modal" id="instaModal" aria-hidden="true">
-    <div class="ig-box" role="dialog" aria-modal="true" aria-labelledby="igTitle">
-      <div class="ig-top">
-        <span class="kicker">Instagram</span>
-        <button class="close-btn" id="closeInsta" type="button" aria-label="Close">✕</button>
-      </div>
-      <div>
-        <h3 id="igTitle" class="ig-handle">@shredderrr.kz</h3>
-        <p class="lead" style="margin:8px 0 0;font-size:14px;">
-          DM for posters, festival key art, edits, or quick collabs.
-        </p>
-      </div>
-      <div class="ig-actions">
-        <a class="btn btn-volt" href="https://instagram.com/shredderrr.kz" target="_blank" rel="noreferrer">Open Instagram ↗️</a>
-        <button class="btn btn-dark" id="copyIgBtn" type="button">Copy Handle</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const owner = 'kshitijpatil5978-boop', repo = 'portfolio';
     const grid = document.getElementById('workGrid'), heroImg = document.getElementById('heroImg');
     const titles = { '172909.jpg': 'Delisle Road Maharaja — Aagman', '172910.jpg': 'GTA VI — Key Art Edit' };
 
-    // ===== BACKGROUND FX =====
+    // ===== BACKGROUND FX (SPOTLIGHT + GRID + PARTICLES) =====
     const bgFx = document.getElementById('bgFx');
     const gridGlow = document.getElementById('gridGlow');
     const spotlight = document.getElementById('spotlight');
@@ -352,7 +313,6 @@
     }
     bindTilt(document.getElementById('heroTilt'), 7);
 
-    // ===== GITHUB IMAGES =====
     fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`)
       .then((r) => r.json())
       .then((files) => {
@@ -379,96 +339,11 @@
       })
       .catch(() => { grid.innerHTML = '<p style="color:var(--muted)">Could not load repository images.</p>'; });
 
-    // ===== PROJECT MODAL =====
     const modal = document.getElementById('projectModal');
     document.getElementById('closeModal').onclick = () => modal.classList.remove('open');
     document.getElementById('modalHire').onclick = () => modal.classList.remove('open');
     modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
     document.getElementById('inquiryForm').onsubmit = (e) => { e.preventDefault(); e.target.reset(); alert('Noted!'); };
-
-    // ===== INSTAGRAM POPUP (HOVER TO OPEN) =====
-    const instaModal = document.getElementById('instaModal');
-    const igBox = instaModal ? instaModal.querySelector('.ig-box') : null;
-    const copyIgBtn = document.getElementById('copyIgBtn');
-    const igTriggers = document.querySelectorAll('.wrap a[href*="instagram.com/shredderrr.kz"]');
-
-    let igCloseTimer = null;
-    let igLockedOpen = false;
-
-    function openInstaModal() {
-      if (!instaModal) return;
-      clearTimeout(igCloseTimer);
-      instaModal.classList.add('open');
-      instaModal.setAttribute('aria-hidden', 'false');
-    }
-
-    function scheduleCloseInstaModal(delay = 180) {
-      if (!instaModal || !igBox || igLockedOpen) return;
-      clearTimeout(igCloseTimer);
-      igCloseTimer = setTimeout(() => {
-        const hoveredTrigger = Array.from(igTriggers).some((el) => el.matches(':hover'));
-        if (!igBox.matches(':hover') && !hoveredTrigger) {
-          instaModal.classList.remove('open');
-          instaModal.setAttribute('aria-hidden', 'true');
-        }
-      }, delay);
-    }
-
-    igTriggers.forEach((link) => {
-      link.addEventListener('pointerenter', () => {
-        if (window.matchMedia('(hover: hover)').matches) openInstaModal();
-      });
-      link.addEventListener('mouseleave', () => scheduleCloseInstaModal(180));
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        igLockedOpen = true;
-        openInstaModal();
-      });
-    });
-
-    if (igBox) {
-      igBox.addEventListener('pointerenter', () => clearTimeout(igCloseTimer));
-      igBox.addEventListener('mouseleave', () => scheduleCloseInstaModal(180));
-    }
-
-    function closeInstaModal() {
-      if (!instaModal) return;
-      igLockedOpen = false;
-      clearTimeout(igCloseTimer);
-      instaModal.classList.remove('open');
-      instaModal.setAttribute('aria-hidden', 'true');
-    }
-
-    const closeInstaBtn = document.getElementById('closeInsta');
-    if (closeInstaBtn) closeInstaBtn.onclick = closeInstaModal;
-    if (instaModal) {
-      instaModal.onclick = (e) => { if (e.target === instaModal) closeInstaModal(); };
-    }
-
-    if (copyIgBtn) {
-      copyIgBtn.addEventListener('click', async () => {
-        const handle = '@shredderrr.kz';
-        try {
-          await navigator.clipboard.writeText(handle);
-        } catch {
-          const ta = document.createElement('textarea');
-          ta.value = handle;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-        }
-        copyIgBtn.textContent = 'Copied!';
-        setTimeout(() => { copyIgBtn.textContent = 'Copy Handle'; }, 1400);
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        modal.classList.remove('open');
-        closeInstaModal();
-      }
-    });
   </script>
 </body>
 </html>
